@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>손끝대전</title>
+<meta name="description" content="내 손이 무기가 된다. 폰 카메라로 비춘 바닥에 격투장을 놓고 손동작으로 싸우는 60초 대결.">
+<meta property="og:title" content="손끝대전"><meta property="og:description" content="내 손이 무기가 된다. 바닥 위에서 벌어지는 60초 대결."><meta property="og:type" content="website"><meta property="og:url" content="https://moolpaas81-ui.github.io/hand-duel/"><meta property="og:site_name" content="손끝대전"><meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://moolpaas81-ui.github.io/hand-duel/img/og.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="갓 쓴 검객과 대학생이 맞붙는 그림과 게임 제목"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/icon-180.png"><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a0e1c">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="view" hidden><video id="cam" playsinline muted></video><canvas id="back"></canvas><div id="dim"></div><canvas id="stage" aria-label="바닥 위 격투장"></canvas><canvas id="hand"></canvas></div>
+
+<main id="home" class="page">
+  <img id="art" src="img/cover.webp" alt="조선의 밤에서 뛰어든 갓 쓴 검객과 비 오는 서울에서 뛰어든 대학생이 맞붙는 그림" width="1024" height="1260">
+  <div id="deck"><h1 aria-label="손끝대전"><span>손</span><span>끝</span><span>대</span><span>전</span></h1>
+    <button id="enter" class="main">대결하기</button><button id="learn">손동작</button></div>
+</main>
+<main id="choose" class="page" hidden>
+  <header><button class="round back" aria-label="처음으로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>누구와 싸울까</h2></header>
+  <div class="role" id="versus"><button data-r="me" aria-pressed="true"><img src="img/sera_b.webp" alt=""><span><small>나</small><b>세아</b></span></button><button data-r="foe" aria-pressed="false"><img src="img/golem_b.webp" alt=""><span><small>상대</small><b>흑암 골렘</b></span></button></div>
+  <div id="who" role="radiogroup" aria-label="내 캐릭터"><button role="radio" data-w="sera"><img src="img/sera.webp" alt=""><span>세아</span></button><button role="radio" data-w="ryu"><img src="img/ryu.webp" alt=""><span>류진</span></button><button role="radio" data-w="w2"><img src="img/w2.webp" alt=""><span>하랑</span></button><button role="radio" data-w="m1"><img src="img/m1.webp" alt=""><span>단우</span></button><button role="radio" data-w="m2"><img src="img/m2.webp" alt=""><span>묵현</span></button><button role="radio" data-w="s1"><img src="img/s1.webp" alt=""><span>도윤</span></button><button role="radio" data-w="s2"><img src="img/s2.webp" alt=""><span>태오</span></button><button role="radio" data-w="g1"><img src="img/g1.webp" alt=""><span>청아</span></button><button role="radio" data-w="g2"><img src="img/g2.webp" alt=""><span>연화</span></button><button role="radio" data-w="golem"><img src="img/golem.webp" alt=""><span>골렘</span></button></div>
+  <p id="status" role="status"></p>
+  <button id="go" class="main">카메라 켜기</button>
+</main>
+<main id="guide" class="page" hidden>
+  <header><button class="round back" aria-label="처음으로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>손동작</h2></header>
+  <ul id="skills"></ul>
+  <ul id="hints"><li>60초 안에 상대를 쓰러뜨립니다.</li><li>금빛 막대가 가득 차야 필살기가 나갑니다.</li><li>무늬 있는 바닥이 좋습니다. 흰 식탁이라면 신문이나 천을 깔아 주세요.</li></ul>
+  <p class="fine" id="privacy"></p>
+</main>
+
+<section id="play" hidden>
+  <div id="hud" hidden>
+    <div class="side" id="mine"><img class="face" id="myface" src="img/sera.webp" alt=""><p class="who" id="me">세아</p><div class="bar"><div><i id="myold"></i><i id="myhp"></i></div></div><div class="gauge" id="gauge" aria-label="필살기 기"><div><i id="mygauge"></i></div><em>필살</em></div></div>
+    <div id="dial"><b id="clock" aria-label="남은 시간">60</b></div>
+    <div class="side" id="foe"><img class="face" id="foeface" src="img/golem.webp" alt=""><p class="who" id="foename">흑암 골렘</p><div class="bar"><div><i id="foeold"></i><i id="foehp"></i></div></div><div class="gauge" id="gauge2" aria-label="상대 필살기 기" hidden><em>필살</em><div><i id="foegauge"></i></div></div><p id="warn" role="status"></p></div>
+  </div>
+  <p id="name" role="status"></p><p id="note" role="status"></p><p id="chain" aria-hidden="true"></p>
+  <p id="tip" role="status"></p>
+  <div id="drill" hidden><p id="drillsay" role="status"></p><canvas id="shape" aria-hidden="true"></canvas><p id="drilltip"></p><div><ol id="steps"><li></li><li></li><li></li></ol><button id="skip">건너뛰기</button></div></div>
+  <div id="result" hidden><b id="verdict"></b><p id="last"></p><dl id="detail"></dl><div><button id="move">자리 옮기기</button><button id="rematch" class="main">다시 대결</button></div></div>
+  <div id="info"><span id="speed" hidden></span><button id="seen" aria-label="손 인식 상태"></button></div>
+  <div id="pick" hidden><div class="role"><button data-r="me" aria-pressed="true"><img src="img/sera.webp" alt=""><span><small>나</small><b>세아</b></span></button><i aria-hidden="true">대</i><button data-r="foe" aria-pressed="false"><img src="img/golem.webp" alt=""><span><small>상대</small><b>흑암 골렘</b></span></button></div><div id="faces" role="radiogroup" aria-label="바꾸기"><button role="radio" data-w="sera"><img src="img/sera.webp" alt=""><span>세아</span></button><button role="radio" data-w="ryu"><img src="img/ryu.webp" alt=""><span>류진</span></button><button role="radio" data-w="w2"><img src="img/w2.webp" alt=""><span>하랑</span></button><button role="radio" data-w="m1"><img src="img/m1.webp" alt=""><span>단우</span></button><button role="radio" data-w="m2"><img src="img/m2.webp" alt=""><span>묵현</span></button><button role="radio" data-w="s1"><img src="img/s1.webp" alt=""><span>도윤</span></button><button role="radio" data-w="s2"><img src="img/s2.webp" alt=""><span>태오</span></button><button role="radio" data-w="g1"><img src="img/g1.webp" alt=""><span>청아</span></button><button role="radio" data-w="g2"><img src="img/g2.webp" alt=""><span>연화</span></button><button role="radio" data-w="golem"><img src="img/golem.webp" alt=""><span>골렘</span></button></div></div>
+  <div id="bottom"><button id="stop" class="round" aria-label="그만하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H5v14h5M10 12h10M16 8l4 4-4 4"/></svg></button><button id="mute" class="round" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12 18V6L7.6 9.5z" fill="currentColor"/><path class="wave" d="M15.5 9a4.4 4.4 0 0 1 0 6M18 6.6a7.8 7.8 0 0 1 0 10.8"/><path class="cross" d="M16 9.8l4.4 4.4M20.4 9.8L16 14.2"/></svg></button><button id="tilt" hidden>기울기 맞추기</button><button id="swap"><img src="img/sera.webp" alt=""><span>바꾸기</span></button><button id="again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s6.5-6 6.5-11a6.500 6.500 0 0 0-13 0c0 5 6.500 11 6.500 11z"/><circle cx="12" cy="9.500" r="2.200"/></svg><span>다시 놓기</span></button><button id="put" class="main">여기에 놓기</button></div>
+</section>
+<div id="way" role="dialog" aria-modal="true" aria-labelledby="waytitle" hidden><h2 id="waytitle" tabindex="-1"></h2><p id="waytext"></p><button id="outside" class="main">기본 브라우저로 열기</button><button id="copy">주소 복사</button><button id="anyway">그래도 해 보기</button><button id="wayback">돌아가기</button></div>
+<div id="load" hidden><b id="what">준비하는 중</b><i><span id="bar"></span></i></div>
+<noscript>이 게임은 자바스크립트를 켜야 할 수 있습니다.</noscript>
+<script type="module" src="app.js"></script>
+</body></html>
